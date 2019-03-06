@@ -1,0 +1,45 @@
+{
+  "name": "graphql-with-react",
+  "version": "1.0.0",
+  "description": "Session-authenticated GraphQL API and React workspace built with Express, Passport, and Apollo Client",
+  "main": "index.js",
+  "scripts": {
+    "start": "NODE_ENV=production node index.js",
+    "dev": "nodemon index.js --ignore client --ignore dist",
+    "build": "webpack --mode production"
+  },
+  "author": "Padam Sandhu <sandhp7@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "apollo-cache-inmemory": "^1.5.1",
+    "apollo-client": "^2.5.1",
+    "apollo-link": "^1.2.11",
+    "apollo-link-http": "^1.5.11",
+    "bcryptjs": "^2.4.3",
+    "connect-mongo": "^2.0.3",
+    "express": "^4.16.4",
+    "express-graphql": "^0.8.0",
+    "express-session": "^1.15.6",
+    "graphql": "^14.1.1",
+    "graphql-tag": "^2.10.1",
+    "mongoose": "^5.4.17",
+    "passport": "^0.4.0",
+    "passport-local": "^1.0.0",
+    "prop-types": "^15.7.2",
+    "react": "~16.8.4",
+    "react-apollo": "^2.5.2",
+    "react-dom": "~16.8.4",
+    "react-router-dom": "^4.3.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.3.4",
+    "@babel/preset-env": "^7.3.4",
+    "@babel/preset-react": "^7.0.0",
+    "babel-loader": "^8.0.5",
+    "html-webpack-plugin": "^3.2.0",
+    "nodemon": "^1.18.10",
+    "webpack": "^4.29.6",
+    "webpack-cli": "^3.2.3",
+    "webpack-dev-middleware": "^3.6.0"
+  }
+}
