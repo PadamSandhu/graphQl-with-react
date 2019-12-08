@@ -5,8 +5,9 @@
   "main": "index.js",
   "scripts": {
     "start": "NODE_ENV=production node index.js",
-    "dev": "nodemon index.js --ignore client --ignore dist",
-    "build": "webpack --mode production"
+    "dev": "nodemon index.js --ignore client --ignore test --ignore dist",
+    "build": "webpack --mode production",
+    "test": "NODE_ENV=test mocha --require @babel/register --exit \"test/**/*.test.js\""
   },
   "author": "Padam Sandhu <sandhp7@gmail.com>",
   "license": "MIT",
@@ -35,9 +36,13 @@
     "@babel/core": "^7.3.4",
     "@babel/preset-env": "^7.3.4",
     "@babel/preset-react": "^7.0.0",
+    "@babel/register": "^7.0.0",
     "babel-loader": "^8.0.5",
     "html-webpack-plugin": "^3.2.0",
+    "jsdom": "^15.2.1",
+    "mocha": "^6.2.2",
     "nodemon": "^1.18.10",
+    "supertest": "^4.0.2",
     "webpack": "^4.29.6",
     "webpack-cli": "^3.2.3",
     "webpack-dev-middleware": "^3.6.0"
