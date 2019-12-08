@@ -1,36 +1,18 @@
 # GraphQL Workspace with React and Passport Sessions
 
-Combines a number of technologies to provide a GraphQL server and client. The server is built with Express, express-graphql and Passport; sessions are stored in cookies (HttpOnly, SameSite=Lax). The client uses React 16.8 and Apollo Client 2. Tokens are not exposed in localStorage. Various measures, including limiting the depth of queries, ensure reasonable performance, for example when displaying notes relating to various tenants.
+Back end using Express, `express-graphql` and Passport. Front end using React 16.8 and Apollo Client 2. All authenticated state held on server in `HttpOnly` cookies, `SameSite=Lax`, so not accessible to an XSS attack via `localStorage`. Max depth of GraphQL queries allowed is enforced to prevent excessively deep queries, for example on all notes under all tenants.
 
-## Quick Start
+## Local Mongo & Webpack setup
+
+Copy `.env.example` to `.env` and fill in at least `MONGODB_URI` and a 32 character `SESSION_SECRET`. If serving over HTTPS set `COOKIE_SECURE=true`. Test, start server on port 4000 with nodemon, or build front end, via `npm test`, `npm run dev` and `npm run build` respectively:
 
 ```bash
 cp .env.example .env
 npm install
 npm test
-npm run build
-npm start
+npm run dev
 ```
 
-## Scripts
+For production, build the client bundle first (`npm run build && npm start`).
 
-| Script | Command |
-| --- | --- |
-| `npm start` | `NODE_ENV=production node index.js` |
-| `npm run dev` | `nodemon index.js --ignore client --ignore test --ignore dist` |
-| `npm run build` | `webpack --mode production` |
-| `npm test` | `NODE_ENV=test mocha --require @babel/register --exit "test/**/*.test.js"` |
-
-## Environment
-
-```ini
-PORT=4000
-NODE_ENV=development
-MONGODB_URI=mongodb://127.0.0.1:27017/graphql_workspace
-SESSION_SECRET=replace-with-random-32-character-minimum-secret
-COOKIE_SECURE=false
-```
-
-## License
-
-MIT
+![GraphQL workspace schema, depth validation, and cookie session architecture](docs/architecture.svg)

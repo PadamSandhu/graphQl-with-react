@@ -1,0 +1,43 @@
+digraph GraphQLWorkspace {
+  rankdir=LR;
+  bgcolor="#fdf4ff";
+  pad="0.32";
+  nodesep=0.35;
+  ranksep=0.45;
+  fontname="Helvetica Neue";
+  node [fontname="Helvetica Neue", fontsize=10.5, style=filled, fillcolor="#ffffff", color="#6d28d9", fontcolor="#3b0764", penwidth=1.4];
+  edge [fontname="Helvetica Neue", fontsize=9, color="#6d28d9", fontcolor="#4c1d95"];
+
+  subgraph cluster_client {
+    label="React 16.8 + Apollo Client 2";
+    style="rounded,filled";
+    fillcolor="#fce7f3";
+    color="#e535ab";
+    fontcolor="#831843";
+    fontsize=10.5;
+
+    react [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#e535ab", fontcolor="#831843", label="Apollo Client 2\nQueries & Mutations\n(No localStorage)"];
+  }
+
+  subgraph cluster_server {
+    label="Express + express-graphql (:4000)";
+    style="dashed,filled";
+    fillcolor="#ede9fe";
+    color="#6d28d9";
+    fontcolor="#4c1d95";
+    fontsize=10.5;
+
+    session [shape=box, fillcolor="#ffffff", color="#6d28d9", label="express-session + Passport\nHttpOnly, SameSite=Lax"];
+    schema [shape=Mrecord, fillcolor="#fce7f3", color="#e535ab", fontcolor="#831843", label="{GraphQLSchema|Query \| Mutation}"];
+    depth [shape=note, fillcolor="#fff1f2", color="#be185d", fontcolor="#831843", label="DepthLimitRule\n(maxDepth <= 5)"];
+    repos [shape=box, fillcolor="#ffffff", color="#6d28d9", label="User & Workspace\nRepositories"];
+    mongo [shape=cylinder, fillcolor="#ecfdf5", color="#059669", fontcolor="#065f46", label="MongoDB\nUsers, Notes,\nSessions"];
+  }
+
+  react -> session [label="Cookie", color="#e535ab"];
+  session -> schema [label="/graphql", color="#6d28d9"];
+  schema -> depth [style=dotted, label="validate", color="#e535ab"];
+  schema -> repos [label="resolve", color="#6d28d9"];
+  repos -> mongo [color="#059669"];
+  session -> mongo [label="connect-mongo", style=dashed, color="#059669"];
+}
